@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using Capa_Vista_Seguridad;
 using Capa_Controlador_Seguridad;
 using System.Drawing.Imaging;
+using Capa_Vista_Reporteador;
 
 
 namespace Capa_Vista_Logista
@@ -90,8 +91,8 @@ namespace Capa_Vista_Logista
             // CATÁLOGOS: 700-709
             Dictionary<int, ToolStripMenuItem> mapaCatalogos = new Dictionary<int, ToolStripMenuItem>
             {
-                //{708, cuentasPorPagarToolStripMenuItem}
-                
+                {735, facultadesToolStripMenuItem}
+
             };
 
             // PROCESOS: 710-734 (agregar cuando estén listos)
@@ -118,7 +119,7 @@ namespace Capa_Vista_Logista
                 int idModulo = Convert.ToInt32(row["iFk_id_modulo"]);
                 int idAplicacion = Convert.ToInt32(row["iFk_id_aplicacion"]);
 
-                if (idModulo == 44 && idAplicacion >= 700 && idAplicacion <= 734)
+                if (idModulo == 44 && idAplicacion >= 700 && idAplicacion <= 735)
                 {
                     if (mapaCatalogos.ContainsKey(idAplicacion))
                         mapaCatalogos[idAplicacion].Enabled = true;
@@ -140,7 +141,7 @@ namespace Capa_Vista_Logista
                 int idModulo = Convert.ToInt32(row["iFk_id_modulo"]);
                 int idAplicacion = Convert.ToInt32(row["iFk_id_aplicacion"]);
 
-                if (idModulo == 44 && idAplicacion >= 700 && idAplicacion <= 734)
+                if (idModulo == 44 && idAplicacion >= 700 && idAplicacion <= 735)
                 {
                     if (mapaCatalogos.ContainsKey(idAplicacion))
                         mapaCatalogos[idAplicacion].Enabled = true;
@@ -167,6 +168,70 @@ namespace Capa_Vista_Logista
             Frm_LOGIN login = new Frm_LOGIN();
             login.ShowDialog();
             this.Close();
+        }
+
+        private void herramientasToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Frm_Reportes pagos = new Frm_Reportes();
+            pagos.MdiParent = this;
+            pagos.Show();
+        }
+
+        private void bitacoraToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Frm_Bitacora bitacora = new Frm_Bitacora();
+            bitacora.MdiParent = this;
+            bitacora.Show();
+
+        }
+
+        private void cambiarContraseñaToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Frm_Recuperar_Contrasena recuperar = new Frm_Recuperar_Contrasena();
+            recuperar.MdiParent = this;
+            recuperar.Show();
+
+
+
+        }
+
+        private void crearUsuarioToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Frm_Usuario usuario = new Frm_Usuario();
+            usuario.MdiParent = this;
+            usuario.Show();
+
+        }
+
+        private void aplicacionToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Frm_asignacion_aplicacion_usuario asignacion = new Frm_asignacion_aplicacion_usuario();
+            asignacion.MdiParent = this;
+            asignacion.Show();
+
+
+        }
+
+     
+
+        private void moduloToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Frm_Modulo modulo = new Frm_Modulo();
+            modulo.MdiParent = this;
+            modulo.Show();
+        }
+
+        private void aplicacionToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void facultadesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Frm_Facultad facultad = new Frm_Facultad();
+            facultad.MdiParent = this;
+            facultad.Show();
+
         }
     }
 }
